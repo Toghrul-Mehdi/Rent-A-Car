@@ -1,699 +1,741 @@
-﻿@using Rent_A_Car.CORE.Entities
+@using Rent_A_Car.CORE.Entities
 @model List<Advertisement>
-<!-- content begin -->
+
 @section styles {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" integrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8yrx5v3SaVpMvR3CA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* ── Hero ───────────────────────────────────────── */
+        .rac-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #0d0d0d;
+        }
+        .rac-hero__bg {
+            position: absolute;
+            inset: 0;
+            background: url('/images/background/1.jpg') center center / cover no-repeat;
+            transform: scale(1.05);
+            filter: brightness(0.35);
+            z-index: 0;
+        }
+        .rac-hero__content {
+            position: relative;
+            z-index: 2;
+            padding: 140px 0 80px;
+        }
+        .rac-hero__badge {
+            display: inline-block;
+            background: var(--bg-color, #f5a623);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+        }
+        .rac-hero__title {
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+        .rac-hero__title span { color: var(--bg-color, #f5a623); }
+        .rac-hero__sub {
+            color: rgba(255,255,255,.72);
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        .rac-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
+        .rac-hero__car-img {
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,.6));
+            animation: rac-float 4s ease-in-out infinite;
+        }
+        @@keyframes rac-float {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-18px); }
+        }
+
+        /* ── Stats bar ──────────────────────────────────── */
+        .rac-stats { background: var(--bg-color, #f5a623); padding: 32px 0; }
+        .rac-stats__item { text-align: center; padding: 8px 0; }
+        .rac-stats__num {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+        }
+        .rac-stats__label {
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.82);
+            margin-top: 4px;
+        }
+
+        /* ── Section commons ────────────────────────────── */
+        .rac-section { padding: 96px 0; }
+        .rac-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--bg-color, #f5a623);
+            display: block;
+            margin-bottom: 12px;
+        }
+        .rac-heading {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #111;
+        }
+        .rac-heading--light { color: #fff; }
+        .rac-desc { color: #666; font-size: 1rem; line-height: 1.75; max-width: 560px; }
+
+        /* ── Feature cards ──────────────────────────────── */
+        .rac-feature-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 32px;
+            border: 1px solid #eee;
+            height: 100%;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .rac-feature-card:hover { transform: translateY(-8px); box-shadow: 0 24px 64px rgba(0,0,0,.1); }
+        .rac-feature-card__icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: var(--bg-color, #f5a623);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .rac-feature-card__icon i { font-size: 26px; color: #fff; }
+        .rac-feature-card__title { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: #111; }
+        .rac-feature-card__text { color: #777; font-size: .95rem; line-height: 1.7; }
+
+        /* ── Car cards ──────────────────────────────────── */
+        .rac-car-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            height: 100%;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .rac-car-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+        .rac-car-card__img-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 210px;
+            background: #f6f6f6;
+        }
+        .rac-car-card__img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+        .rac-car-card:hover .rac-car-card__img-wrap img { transform: scale(1.06); }
+        .rac-car-card__badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--bg-color, #f5a623);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+        .rac-car-card__heart {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255,255,255,.9);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background .2s;
+            text-decoration: none;
+        }
+        .rac-car-card__heart:hover { background: #fff; }
+        .rac-car-card__heart i { font-size: 16px; color: #ccc; transition: color .2s; }
+        .rac-car-card__body { padding: 24px; }
+        .rac-car-card__title { font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 14px; }
+        .rac-car-card__meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+        .rac-car-card__meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .82rem;
+            color: #666;
+            background: #f5f5f5;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .rac-car-card__meta span img { width: 14px; opacity: .7; }
+        .rac-car-card__views { font-size: .8rem; color: #aaa; margin-bottom: 18px; }
+        .rac-car-card__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 18px;
+        }
+        .rac-car-card__price { font-size: .85rem; color: #888; }
+        .rac-car-card__price strong {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--bg-color, #f5a623);
+        }
+
+        /* ── Dark banner ────────────────────────────────── */
+        .rac-dark-banner {
+            background: url('/images/background/2.jpg') center / cover no-repeat;
+            position: relative;
+        }
+        .rac-dark-banner::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.78); }
+        .rac-dark-banner > .container { position: relative; z-index: 1; }
+
+        /* ── Steps ──────────────────────────────────────── */
+        .rac-step { text-align: center; padding: 0 16px; }
+        .rac-step__num {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 3px solid var(--bg-color, #f5a623);
+            color: var(--bg-color, #f5a623);
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .rac-step__title { font-size: 1.05rem; font-weight: 700; color: #111; margin-bottom: 10px; }
+        .rac-step__text { color: #777; font-size: .9rem; line-height: 1.7; }
+        .rac-step-connector { flex: 1; height: 2px; background: #eee; margin-top: 34px; }
+
+        /* ── FAQ ────────────────────────────────────────── */
+        .rac-faq { background: #f8f8f8; }
+        .rac-accordion-item { background: #fff; border-radius: 14px; margin-bottom: 14px; overflow: hidden; border: 1px solid #eee; }
+        .rac-accordion-btn {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 20px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: color .2s;
+        }
+        .rac-accordion-btn:hover { color: var(--bg-color, #f5a623); }
+        .rac-accordion-btn i { font-size: .85rem; color: var(--bg-color, #f5a623); transition: transform .3s; }
+        .rac-accordion-btn[aria-expanded="true"] i { transform: rotate(180deg); }
+        .rac-accordion-body { padding: 0 24px 20px; color: #666; font-size: .95rem; line-height: 1.7; }
+
+        /* ── CTA ────────────────────────────────────────── */
+        .rac-cta {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            padding: 96px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .rac-cta::before {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            background: var(--bg-color, #f5a623);
+            opacity: .08;
+            top: -200px; right: -100px;
+        }
+        .rac-cta__phone { display: flex; align-items: center; gap: 18px; margin-bottom: 32px; }
+        .rac-cta__phone-icon {
+            width: 58px; height: 58px;
+            border-radius: 50%;
+            background: var(--bg-color, #f5a623);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .rac-cta__phone-icon i { font-size: 22px; color: #fff; }
+        .rac-cta__phone-text small { display: block; color: rgba(255,255,255,.6); font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; }
+        .rac-cta__phone-text strong { font-size: 1.6rem; font-weight: 800; color: #fff; }
+
+        /* ── Marquee ────────────────────────────────────── */
+        .rac-marquee { background: #111; padding: 22px 0; overflow: hidden; }
+        .rac-marquee__track {
+            display: flex; gap: 0; white-space: nowrap;
+            animation: rac-marquee 28s linear infinite;
+        }
+        .rac-marquee__item {
+            display: inline-flex; align-items: center; gap: 14px;
+            padding: 0 32px;
+            font-size: .9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            color: rgba(255,255,255,.55);
+        }
+        .rac-marquee__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bg-color, #f5a623); display: inline-block; }
+        @@keyframes rac-marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ── Buttons ────────────────────────────────────── */
+        .btn-rac-primary {
+            background: var(--bg-color, #f5a623);
+            color: #fff; border: none;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 700; font-size: .95rem; letter-spacing: .5px;
+            text-decoration: none;
+            display: inline-block;
+            transition: filter .25s, transform .25s;
+        }
+        .btn-rac-primary:hover { filter: brightness(1.12); transform: translateY(-2px); color: #fff; text-decoration: none; }
+        .btn-rac-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,.45);
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 700; font-size: .95rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: border-color .25s, background .25s, transform .25s;
+        }
+        .btn-rac-outline:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; transform: translateY(-2px); text-decoration: none; }
+        .section-bg-light { background: #f8f8f8; }
+        .empty-state { text-align: center; padding: 64px 20px; color: #aaa; }
+        .empty-state i { font-size: 3rem; margin-bottom: 16px; display: block; }
+    </style>
 }
-<div class="no-bottom no-top" id="content">
-    <div id="top"></div>
-    <section id="section-hero" aria-label="section" class="jarallax">
-        <img src="images/background/1.jpg" class="jarallax-img" alt="">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-12 text-light">
-                    <div class="spacer-double"></div>
-                    <div class="spacer-double"></div>
-                    <h1 class="mb-2">Bir <span class="id-color">avtomobil</span> axtarırsınız? Doğru ünvandasınız.</h1>
 
-                    <div class="spacer-single"></div>
+<!-- ══════════ HERO ══════════ -->
+<section class="rac-hero">
+    <div class="rac-hero__bg"></div>
+    <div class="container rac-hero__content">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="rac-hero__badge">🚗 Ən Yaxşı Avtomobil İcarə Platforması</span>
+                <h1 class="rac-hero__title">
+                    Xəyallarınızdakı<br><span>Avtomobili</span><br>Sürün
+                </h1>
+                <p class="rac-hero__sub">
+                    Azərbaycanın ən etibarlı avtomobil icarə platformasında yüzlərlə elan arasından sizə uyğun avtomobili tapın. Sürətli, rahat, sərfəli.
+                </p>
+                <div class="rac-hero__cta">
+                    <a asp-action="Index" asp-controller="Advertisement" class="btn-rac-primary">
+                        <i class="fa fa-search me-2"></i>Elanları Axtar
+                    </a>
+                    <a asp-action="Index" asp-controller="About" class="btn-rac-outline">
+                        Haqqımızda
+                    </a>
                 </div>
-
-                @* <div class="col-lg-12">
-                    <div class="spacer-single sm-hide"></div>
-                    <div class="p-4 rounded-3 shadow-soft" data-bgcolor="#ffffff">
-
-
-                        <form name="contactForm" id='contact_form' method="post">
-                            <div id="step-1" class="row">
-                                <div class="col-lg-6 mb30">
-                                    <h5>What is your vehicle type?</h5>
-
-                                    <div class="de_form de_radio row g-3">
-                                        <div class="radio-img col-lg-3 col-sm-3 col-6">
-                                            <input id="radio-1a" name="Car_Type" type="radio" value="Residential" checked="checked">
-                                            <label for="radio-1a"><img src="images/select-form/car.png" alt="">Car</label>
-                                        </div>
-
-                                        <div class="radio-img col-lg-3 col-sm-3 col-6">
-                                            <input id="radio-1b" name="Car_Type" type="radio" value="Office">
-                                            <label for="radio-1b"><img src="images/select-form/van.png" alt="">Van</label>
-                                        </div>
-
-                                        <div class="radio-img col-lg-3 col-sm-3 col-6">
-                                            <input id="radio-1c" name="Car_Type" type="radio" value="Commercial">
-                                            <label for="radio-1c"><img src="images/select-form/minibus.png" alt="">Minibus</label>
-                                        </div>
-
-                                        <div class="radio-img col-lg-3 col-sm-3 col-6">
-                                            <input id="radio-1d" name="Car_Type" type="radio" value="Retail">
-                                            <label for="radio-1d"><img src="images/select-form/sportscar.png" alt="">Prestige</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-6">
-                                    <div class="row">
-                                        <div class="col-lg-6 mb20">
-                                            <h5>Pick Up Location</h5>
-                                            <input type="text" name="PickupLocation" onfocus="geolocate()" placeholder="Enter your pickup location" id="autocomplete" autocomplete="off" class="form-control">
-
-                                            <div class="jls-address-preview jls-address-preview--hidden">
-                                                <div class="jls-address-preview__header">
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-6 mb20">
-                                            <h5>Drop Off Location</h5>
-                                            <input type="text" name="DropoffLocation" onfocus="geolocate()" placeholder="Enter your dropoff location" id="autocomplete2" autocomplete="off" class="form-control">
-
-                                            <div class="jls-address-preview jls-address-preview--hidden">
-                                                <div class="jls-address-preview__header">
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-6 mb20">
-                                            <h5>Pick Up Date & Time</h5>
-                                            <div class="date-time-field">
-                                                <input type="text" id="date-picker" name="Pick Up Date" value="">
-                                                <select name="Pick Up Time" id="pickup-time">
-                                                    <option selected disabled value="Select time">Time</option>
-                                                    <option value="00:00">00:00</option>
-                                                    <option value="00:30">00:30</option>
-                                                    <option value="01:00">01:00</option>
-                                                    <option value="01:30">01:30</option>
-                                                    <option value="02:00">02:00</option>
-                                                    <option value="02:30">02:30</option>
-                                                    <option value="03:00">03:00</option>
-                                                    <option value="03:30">03:30</option>
-                                                    <option value="04:00">04:00</option>
-                                                    <option value="04:30">04:30</option>
-                                                    <option value="05:00">05:00</option>
-                                                    <option value="05:30">05:30</option>
-                                                    <option value="06:00">06:00</option>
-                                                    <option value="06:30">06:30</option>
-                                                    <option value="07:00">07:00</option>
-                                                    <option value="07:30">07:30</option>
-                                                    <option value="08:00">08:00</option>
-                                                    <option value="08:30">08:30</option>
-                                                    <option value="09:00">09:00</option>
-                                                    <option value="09:30">09:30</option>
-                                                    <option value="10:00">10:00</option>
-                                                    <option value="10:30">10:30</option>
-                                                    <option value="11:00">11:00</option>
-                                                    <option value="11:30">11:30</option>
-                                                    <option value="12:00">12:00</option>
-                                                    <option value="12:30">12:30</option>
-                                                    <option value="13:00">13:00</option>
-                                                    <option value="13:30">13:30</option>
-                                                    <option value="14:00">14:00</option>
-                                                    <option value="14:30">14:30</option>
-                                                    <option value="15:00">15:00</option>
-                                                    <option value="15:30">15:30</option>
-                                                    <option value="16:00">16:00</option>
-                                                    <option value="16:30">16:30</option>
-                                                    <option value="17:00">17:00</option>
-                                                    <option value="17:30">17:30</option>
-                                                    <option value="18:00">18:00</option>
-                                                    <option value="18:30">18:30</option>
-                                                    <option value="19:00">19:00</option>
-                                                    <option value="19:30">19:30</option>
-                                                    <option value="20:00">20:00</option>
-                                                    <option value="20:30">20:30</option>
-                                                    <option value="21:00">21:00</option>
-                                                    <option value="21:30">21:30</option>
-                                                    <option value="22:00">22:00</option>
-                                                    <option value="22:30">22:30</option>
-                                                    <option value="23:00">23:00</option>
-                                                    <option value="23:30">23:30</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-6 mb20">
-                                            <h5>Return Date & Time</h5>
-                                            <div class="date-time-field">
-                                                <input type="text" id="date-picker-2" name="Collection Date" value="">
-                                                <select name="Collection Time" id="collection-time">
-                                                    <option selected disabled value="Select time">Time</option>
-                                                    <option value="00:00">00:00</option>
-                                                    <option value="00:30">00:30</option>
-                                                    <option value="01:00">01:00</option>
-                                                    <option value="01:30">01:30</option>
-                                                    <option value="02:00">02:00</option>
-                                                    <option value="02:30">02:30</option>
-                                                    <option value="03:00">03:00</option>
-                                                    <option value="03:30">03:30</option>
-                                                    <option value="04:00">04:00</option>
-                                                    <option value="04:30">04:30</option>
-                                                    <option value="05:00">05:00</option>
-                                                    <option value="05:30">05:30</option>
-                                                    <option value="06:00">06:00</option>
-                                                    <option value="06:30">06:30</option>
-                                                    <option value="07:00">07:00</option>
-                                                    <option value="07:30">07:30</option>
-                                                    <option value="08:00">08:00</option>
-                                                    <option value="08:30">08:30</option>
-                                                    <option value="09:00">09:00</option>
-                                                    <option value="09:30">09:30</option>
-                                                    <option value="10:00">10:00</option>
-                                                    <option value="10:30">10:30</option>
-                                                    <option value="11:00">11:00</option>
-                                                    <option value="11:30">11:30</option>
-                                                    <option value="12:00">12:00</option>
-                                                    <option value="12:30">12:30</option>
-                                                    <option value="13:00">13:00</option>
-                                                    <option value="13:30">13:30</option>
-                                                    <option value="14:00">14:00</option>
-                                                    <option value="14:30">14:30</option>
-                                                    <option value="15:00">15:00</option>
-                                                    <option value="15:30">15:30</option>
-                                                    <option value="16:00">16:00</option>
-                                                    <option value="16:30">16:30</option>
-                                                    <option value="17:00">17:00</option>
-                                                    <option value="17:30">17:30</option>
-                                                    <option value="18:00">18:00</option>
-                                                    <option value="18:30">18:30</option>
-                                                    <option value="19:00">19:00</option>
-                                                    <option value="19:30">19:30</option>
-                                                    <option value="20:00">20:00</option>
-                                                    <option value="20:30">20:30</option>
-                                                    <option value="21:00">21:00</option>
-                                                    <option value="21:30">21:30</option>
-                                                    <option value="22:00">22:00</option>
-                                                    <option value="22:30">22:30</option>
-                                                    <option value="23:00">23:00</option>
-                                                    <option value="23:30">23:30</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-12">
-                                    <input type='submit' id='send_message' value='Find a Vehicle' class="btn-main pull-right">
-                                </div>
-
-                            </div>
-
-                        </form>
-                    </div>
-                </div> *@
-
-                <div class="spacer-double"></div>
-
-                <div class="row">
-                    <div class="col-lg-12 text-light">
-                        <div class="container-timeline">
-                            <ul>
-                                <li>
-                                    <h4>Avtomobil Seçin</h4>
-                                    <p>Hər ehtiyaca, zövqə və istiqamətə uyğun geniş avtomobil parkımızla unudulmaz macəraların və maraqlı səyahətlərin qapısını açın.</p>
-                                </li>
-                                <li>
-                                    <h4>Məkan və Tarixi Seçin</h4>
-                                    <p>İdeal məkanınızı və tarixinizi seçin, biz isə sizə rahatlıq, çeviklik və unudulmaz təcrübələrlə dolu bir səyahət təqdim edək.</p>
-                                </li>
-                                <li>
-                                    <h4>Rezervasiya Edin</h4>
-                                    <p>Asanlıqla rezervasiya edərək yeni macəralara inamla yola çıxın və saysız imkanlardan faydalanın.</p>
-                                </li>
-                                <li>
-                                    <h4>Arxaya Yaslanın və Rahatlayın</h4>
-                                    <p>Biz hər detalı düşünürük, siz isə rahatlıqla yolculuğunuzun dadını çıxarın.</p>
-                                </li>
-                            </ul>
-                        </div>
-
-                    </div>
-                </div>
+            </div>
+            <div class="col-lg-6 text-center d-none d-lg-block">
+                <img src="/images/misc/car.png" alt="Premium Car" class="rac-hero__car-img img-fluid">
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section aria-label="section" class="pt40 pb40 text-light" data-bgcolor="#111111">
-        <div class="wow fadeInRight d-flex">
-            <div class="de-marquee-list">
-                <div class="d-item">
-                    <span class="d-item-txt">SUV</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Hatchback</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Crossover</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Convertible</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Sedan</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Sports Car</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Coupe</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Minivan</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Station Wagon</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Truck</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Minivans</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Exotic Cars</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                </div>
+<!-- ══════════ STATS BAR ══════════ -->
+<div class="rac-stats">
+    <div class="container">
+        <div class="row g-0 align-items-stretch">
+            <div class="col-6 col-md-3 rac-stats__item">
+                <div class="rac-stats__num timer" data-to="@ViewBag.OrderCount" data-speed="3000">0</div>
+                <div class="rac-stats__label">Tamamlanmış Sifariş</div>
             </div>
-
-            <div class="de-marquee-list">
-                <div class="d-item">
-                    <span class="d-item-txt">SUV</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Hatchback</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Crossover</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Convertible</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Sedan</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Sports Car</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Coupe</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Minivan</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Station Wagon</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Truck</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Minivans</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                    <span class="d-item-txt">Exotic Cars</span>
-                    <span class="d-item-display">
-                        <i class="d-item-dot"></i>
-                    </span>
-                </div>
+            <div class="col-6 col-md-3 rac-stats__item">
+                <div class="rac-stats__num timer" data-to="@ViewBag.UserCount" data-speed="3000">0</div>
+                <div class="rac-stats__label">Məmnun Müştəri</div>
+            </div>
+            <div class="col-6 col-md-3 rac-stats__item">
+                <div class="rac-stats__num timer" data-to="@ViewBag.AdvCount" data-speed="3000">0</div>
+                <div class="rac-stats__label">Aktiv Elan</div>
+            </div>
+            <div class="col-6 col-md-3 rac-stats__item">
+                <div class="rac-stats__num timer" data-to="1" data-speed="3000">0</div>
+                <div class="rac-stats__label">İllik Təcrübə</div>
             </div>
         </div>
-    </section>
-
-    <section aria-label="section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 offset-lg-3 text-center">
-                    <span class="subtitle">Niyə Bizi Seçməlisiniz</span>
-                    <h2>Xidmət Xüsusiyyətlərimiz</h2>
-                    <p>Unudulmaz macəralar və rahat nəqliyyat həlləri üçün təhlükəsizlik, rahatlıq və fərdiləşdirilmiş xidmətlər dünyasını kəşf edin.</p>
-                    <div class="spacer-20"></div>
-                </div>
-                <div class="clearfix"></div>
-                <div class="col-lg-3">
-                    <div class="box-icon s2 p-small mb20 wow fadeInRight" data-wow-delay=".5s">
-                        <i class="fa bg-color fa-trophy"></i>
-                        <div class="d-inner">
-                            <h4>Birinci Dərəcəli Xidmət</h4>
-                            Rahatlıq və yüksək səviyyəli qulluq bir araya gələrək unudulmaz anlar yaradır və gözləntilərinizi aşır.
-                        </div>
-                    </div>
-                    <div class="box-icon s2 p-small mb20 wow fadeInRight" data-wow-delay=".75s">
-                        <i class="fa bg-color fa-road"></i>
-                        <div class="d-inner">
-                            <h4>24/7 Yol Yardımı</h4>
-                            Sizi yolda tək qoymayan etibarlı dəstək – təhlükəsiz və rahat hərəkət etməyinizi təmin edir.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <img src="images/misc/car.png" alt="" class="img-fluid wow fadeInUp">
-                </div>
-
-                <div class="col-lg-3">
-                    <div class="box-icon s2 d-invert p-small mb20 wow fadeInLeft" data-wow-delay="1s">
-                        <i class="fa bg-color fa-tag"></i>
-                        <div class="d-inner">
-                            <h4>Maksimum Keyfiyyət, Minimum Xərc</h4>
-                            Keyfiyyəti artıraraq xərcləri minimuma endirən sərfəli avtomobil icarəsi imkanlarından faydalanın.
-                        </div>
-                    </div>
-                    <div class="box-icon s2 d-invert p-small mb20 wow fadeInLeft" data-wow-delay="1.25s">
-                        <i class="fa bg-color fa-map-pin"></i>
-                        <div class="d-inner">
-                            <h4>Pulsuz Götürmə və Təhvil</h4>
-                            Avtomobil icarənizi daha rahat etmək üçün pulsuz götürmə və təhvil vermə xidmətindən yararlanın.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="text-light jarallax">
-        <img src="images/background/2.jpg" class="jarallax-img" alt="">
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-6 wow fadeInRight">
-                    <h2>Müştərilərimizə istənilən tədbir üçün <span class="id-color">kommersiya avtomobilləri</span> və <span class="id-color">lüks avtomobillər</span> geniş seçim imkanı təqdim edirik.</h2>
-                </div>
-                <div class="col-lg-6 wow fadeInLeft">
-                    Avtomobil icarə şirkətimizdə inanırıq ki, hər kəs, büdcəsindən asılı olmayaraq, etibarlı və rahat avtomobilin sürüş zövqünü yaşamağa layiqdir. Biz sizin üçün yaxşı saxlanılan, müxtəlif modellərdən ibarət bir avtomobil parkı hazırlamışıq – eleqant sedanlardan tutmuş geniş SUV-lərə qədər, hamısı sərfəli qiymətlərlə. Sürətli və rahat icarə prosesi sayəsində istədiyiniz avtomobili qısa zamanda rezerv edə bilərsiniz. İstər işgüzar səfər, ailəvi istirahət, istərsə də həftəsonu səyahəti üçün çevik icarə variantlarımız sizə uyğun olacaq.
-                </div>
-            </div>
-            <div class="spacer-double"></div>
-            <div class="row text-center">
-                <div class="col-md-3 col-sm-6 mb-sm-30">
-                    <div class="de_count bg-dark text-light wow fadeInUp">
-                        <h3 class="timer" data-to="@ViewBag.OrderCount" data-speed="3000">0</h3>
-                        Tamamlanmış Sifarişlər
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6 mb-sm-30">
-                    <div class="de_count bg-dark text-light wow fadeInUp">
-                        <h3 class="timer" data-to="@ViewBag.UserCount" data-speed="3000">0</h3>
-                        Məmnun Müştərilər
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6 mb-sm-30">
-                    <div class="de_count bg-dark text-light wow fadeInUp">
-                        <h3 class="timer" data-to="@ViewBag.AdvCount" data-speed="3000">0</h3>
-                        Avtomobil Elanları
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6 mb-sm-30">
-                    <div class="de_count bg-dark text-light wow fadeInUp">
-                        <h3 class="timer" data-to="1" data-speed="3000">0</h3>
-                        İllik Təcrübə
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <section id="section-cars">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 offset-lg-3 text-center">
-                    <span class="subtitle">Sürüşünüzdən Zövq Alın</span>
-                    <h2>VIP Elan</h2>
-                    <p>Xəyallarınızı gerçəyə çevirən geniş və rahat avtomobil parkı ilə unudulmaz səyahətlərə çıxın.</p>
-                    <div class="spacer-20"></div>
-                </div>
-
-
-                <div>
-                    <div class="row">
-
-                        @foreach (var item in Model ?? [])
-                        {
-                            <div style="width:320px"  data-category="@item.Category.Id" data-price="@item.Price" data-brand="@item.BrandId">
-                                <div class="de-item mb30">
-                                    <div class="d-img">
-                                        <img src="img/cars/@item.ImageUrl" class="img-fluid fixed-size" alt="">
-                                    </div>
-
-                                    <style>
-                                        .fixed-size {
-                                        width: 300px;
-                                        height: 175px;
-                                        object-fit: cover;
-                                        }
-                                    </style>
-
-                                    <div class="d-info">
-                                        <div class="d-text">
-                                            <h4>@item.Brand.Name @item.Model</h4>
-
-                                            @if (User.Identity!.IsAuthenticated && item.UserId != User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
-                                            {
-
-                                                <div class="d-item_like">
-                                                    <a class="add-to-favorite" elan-id="@item.Id">
-                                                        <i class="fa-regular fa-heart heart-icon"></i>
-                                                    </a>
-                                                </div>
-
-                                            }
-
-
-                                            <div class="d-atr-group">
-
-                                                <span class="d-atr"><img src="images/icons/2-green.svg" alt="">@item.FuelType</span>
-                                                <span class="d-atr"><img src="images/icons/3-green.svg" alt="">4</span>
-                                                <span class="d-atr"><img src="images/icons/4-green.svg" alt="">@item.Category.CategoryName</span>
-                                            </div>
-
-                                            <!-- View Count -->
-                                            <div class="view-count">
-                                                <i class="fa fa-eye"></i> <span id="view-count-@item.Id">@item.ViewCount</span> views
-                                            </div>
-                                            <div class="d-price">
-                                                Daily rate from <span>$@item.Price</span>
-                                                <a class="btn-main" asp-route-id="@item.Id" asp-action="Detail" asp-controller="Advertisement">Rent Now</a>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        }      
-
-
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="text-light jarallax" aria-label="section">
-        <img src="images/background/3.jpg" alt="" class="jarallax-img">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-3">
-                    <h1>Səyahətiniz Başlasın</h1>
-                    <div class="spacer-20"></div>
-                </div>
-                <div class="col-md-3">
-                    <i class="fa fa-trophy de-icon mb20"></i>
-                    <h4>Birinci Dərəcəli Xidmət</h4>
-                    <p>Rahatlıq və keyfiyyətin birləşdiyi yer – unudulmaz anlar yaşamağınız və gözləntilərinizin üstündə bir təcrübə üçün.</p>
-                </div>
-                <div class="col-md-3">
-                    <i class="fa fa-road de-icon mb20"></i>
-                    <h4>24/7 Yol Yardımı</h4>
-                    <p>Yolda qaldığınız zaman etibarlı dəstək – sizi daim təhlükəsiz və rahat şəkildə hərəkətdə saxlayır.</p>
-                </div>
-                <div class="col-md-3">
-                    <i class="fa fa-map-pin de-icon mb20"></i>
-                    <h4>Pulsuz Götürmə və Təhvil</h4>
-                    <p>İcarə təcrübənizi daha rahat etmək üçün pulsuz avtomobil götürmə və təhvil vermə xidməti.</p>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-
-
-    <section id="section-faq">
-        <div class="container">
-            <div class="row">
-                <div class="col text-center">
-                    <span class="subtitle">Sizin</span>
-                    <h2>Suallarınız var?</h2>
-                    <div class="spacer-20"></div>
-                </div>
-
-            </div>
-            <div class="row g-custom-x">
-                <div class="col-md-6 wow fadeInUp">
-                    <div class="accordion secondary">
-                        <div class="accordion-section">
-                            @if (ViewBag.Questions1 != null && ViewBag.Questions1.Count > 0)
-                            {
-                                @foreach (var item in ViewBag.Questions1)
-                                {
-                                    <div class="accordion-section-title" data-tab="#accordion-@item.Id">
-                                        @item.QuestionText
-                                    </div>
-                                    <div class="accordion-section-content" id="accordion-@item.Id">
-                                        <p>@item.AdminResponse</p>
-                                    </div>
-                                }
-                            }
-                            else
-                            {
-
-                            }
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-md-6 wow fadeInUp">
-                    <div class="accordion secondary">
-                        <div class="accordion-section">
-                            @if (ViewBag.Questions2 != null && ViewBag.Questions2.Count > 0)
-                            {
-                                @foreach (var item in ViewBag.Questions2)
-                                {
-                                    <div class="accordion-section-title" data-tab="#accordion-@item.Id">
-                                        @item.QuestionText
-                                    </div>
-                                    <div class="accordion-section-content" id="accordion-@item.Id">
-                                        <p>@item.AdminResponse</p>
-                                    </div>
-                                }
-                            }
-                            else
-                            {
-
-                            }
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    
-
-    <section id="section-call-to-action" class="bg-color-2 pt60 pb60 text-light">
-        <div class="container">
-            <div class="container">
-                <div class="row">
-
-                    <div class="col-lg-4 offset-lg-2">
-                        <span class="subtitle text-white">Əlavə məlumat üçün bizə zəng edin</span>
-                        <h2 class="s2">Rentaly müştəri xidməti sizə hər zaman kömək etməyə hazırdır.</h2>
-                    </div>
-
-                    <div class="col-lg-4 text-lg-center text-sm-center">
-                        <div class="phone-num-big">
-                            <i class="fa fa-phone"></i>
-                            <span class="pnb-text">
-                                İndi bizə zəng edin
-                            </span>
-                            <span class="pnb-num">
-                                1 200 333 800
-                            </span>
-                        </div>
-                        <a asp-action="Index" asp-controller="Contact" class="btn-main">Bizimlə əlaqə saxlayın</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
+    </div>
 </div>
-<!-- content close -->
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="rac-marquee">
+    <div class="rac-marquee__track">
+        @foreach (var type in new[]{"SUV","Sedan","Hatchback","Crossover","Convertible","Sports Car","Coupe","Minivan","Station Wagon","Exotic Car",
+                                     "SUV","Sedan","Hatchback","Crossover","Convertible","Sports Car","Coupe","Minivan","Station Wagon","Exotic Car"})
+        {
+            <span class="rac-marquee__item">
+                <span class="rac-marquee__dot"></span>@type
+            </span>
+        }
+    </div>
+</div>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="rac-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <span class="rac-label">Necə İşləyir?</span>
+                <h2 class="rac-heading">Sadəcə 4 Addımda</h2>
+                <p class="rac-desc mx-auto">Avtomobilinizi axtarın, rezervasiya edin, açarlarınızı alın. Prosesimiz mümkün qədər sadədir.</p>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-start justify-content-center">
+            <div class="col-6 col-md-3 rac-step wow fadeInUp">
+                <div class="rac-step__num">01</div>
+                <h4 class="rac-step__title">Avtomobil Seçin</h4>
+                <p class="rac-step__text">Geniş elan bazamızdan zövqünüzə uyğun avtomobili tapın.</p>
+            </div>
+            <div class="rac-step-connector d-none d-md-flex wow fadeIn"></div>
+            <div class="col-6 col-md-3 rac-step wow fadeInUp" data-wow-delay=".15s">
+                <div class="rac-step__num">02</div>
+                <h4 class="rac-step__title">Tarixi Seçin</h4>
+                <p class="rac-step__text">İcarə başlama və bitmə tarixlərini asanlıqla müəyyən edin.</p>
+            </div>
+            <div class="rac-step-connector d-none d-md-flex wow fadeIn"></div>
+            <div class="col-6 col-md-3 rac-step wow fadeInUp" data-wow-delay=".3s">
+                <div class="rac-step__num">03</div>
+                <h4 class="rac-step__title">Rezervasiya Edin</h4>
+                <p class="rac-step__text">Online ödəniş sistemi ilə rezervasiyanızı dərhal təsdiqləyin.</p>
+            </div>
+            <div class="rac-step-connector d-none d-md-flex wow fadeIn"></div>
+            <div class="col-6 col-md-3 rac-step wow fadeInUp" data-wow-delay=".45s">
+                <div class="rac-step__num">04</div>
+                <h4 class="rac-step__title">Yola Çıxın</h4>
+                <p class="rac-step__text">Açarları alın, 7/24 dəstəyimizlə rahat səyahəti başladın.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ VIP LISTINGS ══════════ -->
+<section class="rac-section section-bg-light" id="section-cars">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <span class="rac-label">⭐ Seçilmiş Elanlar</span>
+                <h2 class="rac-heading">VIP Avtomobillər</h2>
+                <p class="rac-desc mx-auto">Premium üzv sahiblərinin elit elanları – ən yaxşı qiymət, ən yüksək keyfiyyət.</p>
+            </div>
+        </div>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="rac-car-card">
+                            <div class="rac-car-card__img-wrap">
+                                <img src="/img/cars/@item.ImageUrl" alt="@item.Brand.Name @item.Model">
+                                <span class="rac-car-card__badge">VIP</span>
+                                @if (User.Identity!.IsAuthenticated && item.UserId != User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+                                {
+                                    <a class="rac-car-card__heart add-to-favorite" data-elan-id="@item.Id">
+                                        <i class="fa-regular fa-heart heart-icon"></i>
+                                    </a>
+                                }
+                            </div>
+                            <div class="rac-car-card__body">
+                                <h4 class="rac-car-card__title">@item.Brand.Name @item.Model</h4>
+                                <div class="rac-car-card__meta">
+                                    <span><img src="/images/icons/2-green.svg" alt="">@item.FuelType</span>
+                                    <span><img src="/images/icons/3-green.svg" alt="">4 Oturacaq</span>
+                                    <span><img src="/images/icons/4-green.svg" alt="">@item.Category.CategoryName</span>
+                                </div>
+                                <p class="rac-car-card__views">
+                                    <i class="fa fa-eye me-1"></i>
+                                    <span id="view-count-@item.Id">@item.ViewCount</span> baxış
+                                </p>
+                                <div class="rac-car-card__footer">
+                                    <div class="rac-car-card__price">
+                                        Gündəlik
+                                        <strong>$@item.Price</strong>
+                                    </div>
+                                    <a class="btn-rac-primary" style="padding:10px 22px;font-size:.88rem;"
+                                       asp-route-id="@item.Id" asp-action="Detail" asp-controller="Advertisement">
+                                        İndi İcarəyə Al
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <i class="fa fa-car"></i>
+                <p>Hal-hazırda aktiv VIP elan yoxdur.</p>
+                <a asp-action="Index" asp-controller="Advertisement" class="btn-rac-primary mt-3">Bütün Elanlar</a>
+            </div>
+        }
+
+        <div class="text-center mt-5">
+            <a asp-action="Index" asp-controller="Advertisement" class="btn-rac-primary">
+                Bütün Elanları Gör <i class="fa fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ WHY CHOOSE US ══════════ -->
+<section class="rac-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 wow fadeInRight">
+                <span class="rac-label">Niyə Bizi Seçməlisiniz</span>
+                <h2 class="rac-heading">Fərqimiz Xidmət<br>Keyfiyyətimizdədir</h2>
+                <p class="rac-desc">
+                    Müştərilərimizin rahatlığı bizim prioritetimizdir. Gündəlik texniki nəzarətdən tutmuş 7/24 yol yardımına qədər hər addımda yanınızdayıq.
+                </p>
+                <a asp-action="Index" asp-controller="About" class="btn-rac-primary mt-4">Daha Ətraflı</a>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-4">
+                    <div class="col-sm-6 wow fadeInUp">
+                        <div class="rac-feature-card">
+                            <div class="rac-feature-card__icon"><i class="fa fa-trophy"></i></div>
+                            <h4 class="rac-feature-card__title">Birinci Dərəcəli Xidmət</h4>
+                            <p class="rac-feature-card__text">Rahatlıq və yüksək keyfiyyətin birləşdiyi yer – gözləntilərinizi aşan təcrübə.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 wow fadeInUp" data-wow-delay=".15s">
+                        <div class="rac-feature-card">
+                            <div class="rac-feature-card__icon"><i class="fa fa-road"></i></div>
+                            <h4 class="rac-feature-card__title">24/7 Yol Yardımı</h4>
+                            <p class="rac-feature-card__text">Yolda qaldığınız zaman etibarlı dəstək – sizi hər zaman hərəkətdə saxlayır.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 wow fadeInUp" data-wow-delay=".3s">
+                        <div class="rac-feature-card">
+                            <div class="rac-feature-card__icon"><i class="fa fa-tag"></i></div>
+                            <h4 class="rac-feature-card__title">Sərfəli Qiymətlər</h4>
+                            <p class="rac-feature-card__text">Keyfiyyəti artıraraq xərcləri minimuma endirin – ən yaxşı avtomobil, ən sərfəli qiymət.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 wow fadeInUp" data-wow-delay=".45s">
+                        <div class="rac-feature-card">
+                            <div class="rac-feature-card__icon"><i class="fa fa-map-pin"></i></div>
+                            <h4 class="rac-feature-card__title">Pulsuz Çatdırılma</h4>
+                            <p class="rac-feature-card__text">İcarə avtomobilinizi seçdiyiniz ünvana pulsuz çatdırılma xidmətindən yararlanın.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ DARK BANNER ══════════ -->
+<section class="rac-dark-banner py-5">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 wow fadeInRight">
+                <span class="rac-label" style="color:#f5a623;">Bizim Haqqımızda</span>
+                <h2 class="rac-heading rac-heading--light">
+                    Hər büdcəyə uyğun<br>
+                    <span style="color:var(--bg-color,#f5a623)">kommersiya</span> və
+                    <span style="color:var(--bg-color,#f5a623)">lüks</span> avtomobillər
+                </h2>
+            </div>
+            <div class="col-lg-5 wow fadeInLeft">
+                <p class="rac-desc" style="color:rgba(255,255,255,.75);max-width:100%;">
+                    Avtomobil icarə şirkətimizdə inanırıq ki, hər kəs, büdcəsindən asılı olmayaraq, etibarlı və rahat avtomobilin sürüş zövqünü yaşamağa layiqdir. Eleqant sedanlardan tutmuş geniş SUV-lərə qədər, hamısı sərfəli qiymətlərlə.
+                </p>
+                <a asp-action="Index" asp-controller="Advertisement" class="btn-rac-primary mt-4">Elanları Kəşf Et</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="rac-section rac-faq" id="section-faq">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6 text-center">
+                <span class="rac-label">Sizin Suallarınız</span>
+                <h2 class="rac-heading">Tez-Tez Verilən Suallar</h2>
+                <p class="rac-desc mx-auto">Ən çox soruşulan sualların cavablarını burada tapa bilərsiniz.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                @if (ViewBag.Questions1 != null && ViewBag.Questions1.Count > 0)
+                {
+                    @foreach (var item in ViewBag.Questions1)
+                    {
+                        <div class="rac-accordion-item wow fadeInUp">
+                            <button class="rac-accordion-btn" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq-@item.Id"
+                                    aria-expanded="false">
+                                @item.QuestionText
+                                <i class="fa fa-chevron-down"></i>
+                            </button>
+                            <div class="collapse" id="faq-@item.Id">
+                                <div class="rac-accordion-body">@item.AdminResponse</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+            <div class="col-lg-6">
+                @if (ViewBag.Questions2 != null && ViewBag.Questions2.Count > 0)
+                {
+                    @foreach (var item in ViewBag.Questions2)
+                    {
+                        <div class="rac-accordion-item wow fadeInUp">
+                            <button class="rac-accordion-btn" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq-@item.Id"
+                                    aria-expanded="false">
+                                @item.QuestionText
+                                <i class="fa fa-chevron-down"></i>
+                            </button>
+                            <div class="collapse" id="faq-@item.Id">
+                                <div class="rac-accordion-body">@item.AdminResponse</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+            @if ((ViewBag.Questions1 == null || ViewBag.Questions1.Count == 0) &&
+                 (ViewBag.Questions2 == null || ViewBag.Questions2.Count == 0))
+            {
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="fa fa-question-circle"></i>
+                        <p>Hələlik sual yoxdur.</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="rac-cta">
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 wow fadeInRight">
+                <span class="rac-label">Əlaqə</span>
+                <h2 class="rac-heading rac-heading--light mb-4">
+                    Köməyə ehtiyacınız var?<br>Biz hər zaman buradayıq.
+                </h2>
+                <div class="rac-cta__phone">
+                    <div class="rac-cta__phone-icon"><i class="fa fa-phone"></i></div>
+                    <div class="rac-cta__phone-text">
+                        <small>İndi Bizə Zəng Edin</small>
+                        <strong>1 200 333 800</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInLeft">
+                <p class="rac-desc" style="color:rgba(255,255,255,.7);max-width:100%;margin-bottom:28px;">
+                    Müştəri xidmətimiz sizə hər zaman kömək etməyə hazırdır. İcarə, ödəniş və ya texniki dəstək üçün bizimlə əlaqə saxlayın.
+                </p>
+                <a asp-action="Index" asp-controller="Contact" class="btn-rac-primary">
+                    <i class="fa fa-envelope me-2"></i>Bizimlə Əlaqə Saxlayın
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 
 <a href="#" id="back-to-top"></a>
-@section scripts {
-    
 
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+            integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
         $(document).ready(function () {
-            
+
+            // Load favourite state
             fetch('/Home/GetFavouriteStatus')
-                .then(response => response.json())
+                .then(r => r.json())
                 .then(data => {
                     if (data.success) {
                         $('.add-to-favorite').each(function () {
-                            var adId = $(this).attr('elan-id');
+                            var adId = parseInt($(this).attr('data-elan-id'));
                             var icon = $(this).find('i');
-
-                            if (data.favouriteAds.includes(parseInt(adId))) {
-                                console.log(adId);
-                                icon.removeClass('fa-regular fa-heart').addClass('fa-solid fa-heart').css('color', '#ff4500');
+                            if (data.favouriteAds.includes(adId)) {
+                                icon.removeClass('fa-regular fa-heart')
+                                    .addClass('fa-solid fa-heart')
+                                    .css('color', '#ff4500');
                             }
                         });
                     }
                 })
-                .catch(error => console.error('Error checking favourite status:', error));
+                .catch(err => console.error('Favourite status error:', err));
 
-            
+            // Toggle favourite
             $(document).on('click', '.add-to-favorite', function (e) {
-                e.preventDefault(); 
-
-                var adId = $(this).attr('elan-id');
+                e.preventDefault();
+                var adId = $(this).attr('data-elan-id');
                 var icon = $(this).find('i');
 
                 fetch('/Home/AddToFavourite/' + adId, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: 'id=' + adId 
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'id=' + adId
                 })
-                .then(response => response.json())
+                .then(r => r.json())
                 .then(data => {
                     if (data.success) {
-                        toastr.success('Advertisement Added to Favourite');
-                        icon.removeClass('fa-regular fa-heart').addClass('fa-solid fa-heart').css('color', '#ff4500');
+                        toastr.success('Elan seçilmişlərə əlavə edildi');
+                        icon.removeClass('fa-regular fa-heart')
+                            .addClass('fa-solid fa-heart')
+                            .css('color', '#ff4500');
                     } else {
-                        toastr.error('Removed from Favourites');
-                        icon.removeClass('fa-solid fa-heart').addClass('fa-regular fa-heart').css('color', 'grey');
+                        toastr.error('Seçilmişlərdən silindi');
+                        icon.removeClass('fa-solid fa-heart')
+                            .addClass('fa-regular fa-heart')
+                            .css('color', '#ccc');
                     }
                 })
-                .catch(error => {
-                    console.error("Error: ", error);
-                    toastr.error('An error occurred, please try again');
+                .catch(err => {
+                    console.error('Error:', err);
+                    toastr.error('Xəta baş verdi, yenidən cəhd edin');
                 });
+            });
+
+            // FAQ chevron rotation via Bootstrap collapse events
+            document.querySelectorAll('.rac-accordion-btn').forEach(function(btn) {
+                var target = document.querySelector(btn.getAttribute('data-bs-target'));
+                if (!target) return;
+                target.addEventListener('show.bs.collapse', function() { btn.setAttribute('aria-expanded', 'true'); });
+                target.addEventListener('hide.bs.collapse', function() { btn.setAttribute('aria-expanded', 'false'); });
             });
         });
     </script>
-    
 }
-
-
