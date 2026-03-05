@@ -1,39 +1,33 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.BL\\Rent A Car.BL.csproj": {}
+    "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.BL/Rent A Car.BL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.BL\\Rent A Car.BL.csproj": {
+    "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.BL/Rent A Car.BL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.BL\\Rent A Car.BL.csproj",
+        "projectUniqueName": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.BL/Rent A Car.BL.csproj",
         "projectName": "Rent A Car.BL",
-        "projectPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.BL\\Rent A Car.BL.csproj",
-        "packagesPath": "C:\\Users\\Victus\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.BL\\obj\\",
+        "projectPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.BL/Rent A Car.BL.csproj",
+        "packagesPath": "/home/runner/.nuget/packages/",
+        "outputPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.BL/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Victus\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/home/runner/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.DAL\\Rent A Car.DAL.csproj": {
-                "projectPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.DAL\\Rent A Car.DAL.csproj"
+              "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.DAL/Rent A Car.DAL.csproj": {
+                "projectPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.DAL/Rent A Car.DAL.csproj"
               }
             }
           }
@@ -46,9 +40,9 @@
         "restoreAuditProperties": {
           "enableAudit": "true",
           "auditLevel": "low",
-          "auditMode": "all"
+          "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.100"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -70,37 +64,41 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.23, 8.0.23]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.23, 8.0.23]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.CORE\\Rent A Car.CORE.csproj": {
+    "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.CORE/Rent A Car.CORE.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.CORE\\Rent A Car.CORE.csproj",
+        "projectUniqueName": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.CORE/Rent A Car.CORE.csproj",
         "projectName": "Rent A Car.CORE",
-        "projectPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.CORE\\Rent A Car.CORE.csproj",
-        "packagesPath": "C:\\Users\\Victus\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.CORE\\obj\\",
+        "projectPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.CORE/Rent A Car.CORE.csproj",
+        "packagesPath": "/home/runner/.nuget/packages/",
+        "outputPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.CORE/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Victus\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/home/runner/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -117,9 +115,9 @@
         "restoreAuditProperties": {
           "enableAudit": "true",
           "auditLevel": "low",
-          "auditMode": "all"
+          "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.100"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -165,45 +163,49 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.23, 8.0.23]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.23, 8.0.23]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.DAL\\Rent A Car.DAL.csproj": {
+    "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.DAL/Rent A Car.DAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.DAL\\Rent A Car.DAL.csproj",
+        "projectUniqueName": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.DAL/Rent A Car.DAL.csproj",
         "projectName": "Rent A Car.DAL",
-        "projectPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.DAL\\Rent A Car.DAL.csproj",
-        "packagesPath": "C:\\Users\\Victus\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.DAL\\obj\\",
+        "projectPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.DAL/Rent A Car.DAL.csproj",
+        "packagesPath": "/home/runner/.nuget/packages/",
+        "outputPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.DAL/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Victus\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/home/runner/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.CORE\\Rent A Car.CORE.csproj": {
-                "projectPath": "C:\\Users\\Victus\\source\\repos\\Rent A Car\\Rent A Car.CORE\\Rent A Car.CORE.csproj"
+              "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.CORE/Rent A Car.CORE.csproj": {
+                "projectPath": "/home/runner/work/Rent-A-Car/Rent-A-Car/Rent A Car.CORE/Rent A Car.CORE.csproj"
               }
             }
           }
@@ -216,9 +218,9 @@
         "restoreAuditProperties": {
           "enableAudit": "true",
           "auditLevel": "low",
-          "auditMode": "all"
+          "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.100"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -240,12 +242,22 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.23, 8.0.23]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.23, 8.0.23]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
